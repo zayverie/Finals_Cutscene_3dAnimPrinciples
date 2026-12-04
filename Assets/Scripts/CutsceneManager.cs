@@ -12,11 +12,16 @@ public class CutsceneManager : MonoBehaviour
     public GameObject instructionText;
     public float fadeOutDuration = 1.5f;
     public GameObject player;
+    public GameObject speaker1;
+    public GameObject speaker2;
 
     private CharacterController characterController;
 
     private void OnEnable()
     {
+        if (speaker1 != null) speaker1.GetComponent<AudioSource>().enabled = false;
+        if (speaker2 != null) speaker2.GetComponent<AudioSource>().enabled = false;
+
         if (instructionText != null) instructionText.SetActive(false);
         if (panel != null)
         {
@@ -43,6 +48,9 @@ public class CutsceneManager : MonoBehaviour
     private void OnCutsceneFinished(PlayableDirector dir)
     {
         if (cutsceneCamerasParent != null) cutsceneCamerasParent.SetActive(false);
+        
+        if (speaker1 != null) speaker1.GetComponent<AudioSource>().enabled = true;
+        if (speaker2 != null) speaker2.GetComponent<AudioSource>().enabled = true;
 
         if (characterController != null) characterController.enabled = true;
         if (playerMovementScript != null) playerMovementScript.enabled = true;

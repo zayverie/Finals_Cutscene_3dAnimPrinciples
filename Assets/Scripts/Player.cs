@@ -11,9 +11,15 @@ public class Player : MonoBehaviour
     public InputActionReference jumpAction; 
     public InputActionReference lookAction; 
 
+    [Header("Footsteps")]
+    public AudioSource footstepSource;
+    public AudioClip[] footstepClips;
+    public float stepInterval = 0.5f;
+
     private CharacterController controller;
     private float yVelocity;
     private float xRotation;
+    private float stepTimer;
 
     void OnEnable()
     {
@@ -45,5 +51,26 @@ public class Player : MonoBehaviour
         move.y = yVelocity;
 
         controller.Move(move * Time.deltaTime);
+
+        if (controller.isGrounded && input.sqrMagnitude > 0.01f)
+        {
+            stepTimer -= Time.deltaTime;
+            if (stepTimer <= 0f)
+            {
+                PlayFootstep();
+                stepTimer = stepInterval;
+            }
+        }
+        else
+        {
+            stepTimer = 0f;
+        }
+    }
+
+    void PlayFootstep()
+    {
+        if (footstepSource == null || footstepClips == null || footstepClips.Length == 0) return;
+        footstepSource.pitch = Random.Range(0.92f, 1.08f);
+        footstepSource.PlayOneShot(footstepClips[Random.Range(0, footstepClips.Length)]);
     }
 }
